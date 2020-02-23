@@ -40,7 +40,7 @@
 
 点击`受控端`标签-`钩子`-`添加...`，如下所示填写`安装钩子`窗口：
 
-![README.Sample.InstallHookDlg.png](images/SimpleExample.InstallHookDlg.zh-CN.png)
+![SimpleExample.InstallHookDlg.zh-CN.png](images/SimpleExample.InstallHookDlg.zh-CN.png)
 
 **注意：** 如果`cmd.exe`是32位的，除上图所示之外，还需要勾选`栈平衡参数`，并将`出栈字节数：`从0改为40。原因参见[FAQ][wiki/faq]。
 

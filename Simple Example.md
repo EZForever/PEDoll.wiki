@@ -39,7 +39,7 @@ From now on the Monitor is not necessary to keep running - it can be closed.
 
 Click `Doll`-`Hooks`-`Add...` and fill the `Install a new hook...` form as follows:
 
-![README.Sample.InstallHookDlg.png](images/SimpleExample.InstallHookDlg.png)
+![SimpleExample.InstallHookDlg.zh-CN.png](images/SimpleExample.InstallHookDlg.png)
 
 **NOTE:** If you're running a 32-bit `cmd.exe`, you will also need to check the `Stack parameters` checkbox and change `Stack bytes:` from 0 to 40. See [FAQ][wiki/faq] for reason.
 
