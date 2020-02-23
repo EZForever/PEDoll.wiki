@@ -6,7 +6,7 @@ Welcome to the PEDoll wiki! However this wiki is still under (heavy) constructio
 
 ### Pages
 
-- [Simple Example](Simple Example) - A example of basic PEDoll usage.
+- [Simple Example](Simple%20Example) - A example of basic PEDoll usage.
 - [FAQ](FAQ) - ~~Lengthy~~ Detailed answers to common questions.
 - [TODO](TODO) - What to do next.
 

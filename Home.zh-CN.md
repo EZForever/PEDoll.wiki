@@ -6,7 +6,7 @@
 
 ### 页面
 
-- [基本使用方法](Simple Example.zh-CN) - 一个介绍PEDoll基本用法的例子。
+- [基本使用方法](Simple%20Example.zh-CN) - 一个介绍PEDoll基本用法的例子。
 - [常见问题](FAQ.zh-CN) - 对常见问题的详细解答。
 - [TODO](TODO) - 接下来的开发要做些什么。只提供英文版本。
 

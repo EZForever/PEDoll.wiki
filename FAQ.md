@@ -2,11 +2,11 @@
 
 ### What do "Indev" in PEDoll's version string mean?
 
-"**Indev**" stands for '**In** **dev**elopment', which means the current implemention of PEDoll still lacks crucial features and/or contains serious bugs or flaws. PEDoll in this development stage is not considered a useable tool under real situations; it's rather a 'toy' or a 'hobby project'.
+"**Indev**" stands for "**In** **dev**elopment", which means the current implemention of PEDoll still lacks crucial features and/or contains serious bugs or flaws. PEDoll in this development stage is not considered a useable tool under real situations; it's rather a 'toy' or a 'hobby project'.
 
 'Indev' also means no forward/backward compatibility is guaranteed; anything may change at anytime in this development stage.
 
-PEDoll will be in this developmemt stage, as long as there are still development goals in the TODO list.
+PEDoll will be in this development stage, as long as there are still development goals in the TODO list.
 
 ### Why my hook always activate twice in a row?
 

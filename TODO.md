@@ -4,7 +4,7 @@ Entries here are not ordered.
 
 ### Development goals 
 
-PEDoll will keep its 'Indev' state until all entries in this part are finished.
+PEDoll will keep its "Indev" state until all entries in this part are finished.
 
 - [ ] Make CmdEngine & GUI eval bar process escapes on quotes (THIS IS A BUG)
 - [ ] FIXMEs in all the projects
@@ -28,14 +28,17 @@ PEDoll will keep its 'Indev' state until all entries in this part are finished.
 
 ### Under consideration
 
-~~
+
 - Switch EvalEngine compiler from CSharpCodeProvider to JScriptCodeProvider or Roslyn?
     - Switch to JScript/Javascript also allows some sort of pre-compilcation - pass expr as argument and call eval() in script code instead of pasting expr into the source file
     - And simpler custom function: like a context dictionary but with type JScriptObject<String, Function> (Function returned by eval()ing the function)
     - HOWEVER, ES6 features need to be supported by the engine (for arrow functions), and JScript.NET only implements ES4
-~~
+
+*-- or --*
+
 - Make EvalEngine a actual script engine? (for custom functions, predefined constants' dictionary, waitForClient()/waitForHook() with callbacks, etc)
     - Replace EvalEngine with [CS-Script](https://github.com/oleg-shilo/cs-script)
+
 - Skip "after" phase if "before" phase is rejected?
 - Save EFLAGS/RFLAGS along with GP registers?
     - And FP/XMM registers?
