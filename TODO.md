@@ -8,6 +8,7 @@ PEDoll will keep its "Indev" state until all entries in this part are finished.
 
 - [ ] Make CmdEngine & GUI eval bar process escapes on quotes (THIS IS A BUG)
 - [ ] FIXMEs in all the projects
+- [ ] Fix first `break` not working on newly-launched Doll clients
 - [ ] Proper error handling packets for Monitor and (especially) libDoll
 
 *These changes can be done a lot easier if we have an actual script engine - see "Under consideration" entries below*
@@ -42,4 +43,8 @@ PEDoll will keep its "Indev" state until all entries in this part are finished.
 - Skip "after" phase if "before" phase is rejected?
 - Save EFLAGS/RFLAGS along with GP registers?
     - And FP/XMM registers?
+- More ways to create a Doll client?
+    - Original PeDoll supports like 5 or 6 methods
+    - https://bbs.pediy.com/thread-251412.htm
+    - WILL need a remake on anything about Puppet Protocol CMD_DOLL packet
 
