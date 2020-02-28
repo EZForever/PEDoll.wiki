@@ -6,9 +6,13 @@ Entries here are not ordered.
 
 PEDoll will keep its "Indev" state until all entries in this part are finished.
 
+- [x] Clear input box after invoked `loaddll`
+- [x] Fix wrong register indexing at "after" phase
+- [x] Fix crash on `loaddll`
 - [ ] Make CmdEngine & GUI eval bar process escapes on quotes (THIS IS A BUG)
-- [ ] FIXMEs in all the projects
+- [ ] Quotes cause `loaddll` fail
 - [ ] Fix first `break` not working on newly-launched Doll clients
+- [ ] FIXMEs in all the projects
 - [ ] Proper error handling packets for Monitor and (especially) libDoll
 
 *These changes can be done a lot easier if we have an actual script engine - see "Under consideration" entries below*
@@ -40,7 +44,10 @@ PEDoll will keep its "Indev" state until all entries in this part are finished.
 - Make EvalEngine a actual script engine? (for custom functions, predefined constants' dictionary, waitForClient()/waitForHook() with callbacks, etc)
     - Replace EvalEngine with [CS-Script](https://github.com/oleg-shilo/cs-script)
 
+- Error reporting for `loaddll`? (will req. a design change)
 - Skip "after" phase if "before" phase is rejected?
+- Make "terminate" verdict result in a not modified execution breakpoint?
+    - Is this even possible?
 - Save EFLAGS/RFLAGS along with GP registers?
     - And FP/XMM registers?
 - More ways to create a Doll client?
