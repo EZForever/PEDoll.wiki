@@ -6,13 +6,7 @@ Entries here are not ordered.
 
 PEDoll will keep its "Indev" state until all entries in this part are finished.
 
-- [x] Clear input box after invoked `loaddll`
-- [x] Fix wrong register indexing at "after" phase
-- [x] Fix crash on `loaddll`
-- [ ] Fix client hang after a massive hook-dump-verdict action group
-- [ ] `PEDollController.BlobFormatters.FmtText`: Missing string `BlobFormatters.Text.DecodeError`
-    - Should just return the error string instead of throwing an error
-    - Will this error ever occur?
+- [x] Fix client hang after a massive hook-dump-verdict action group
 - [ ] Make CmdEngine & GUI eval bar process escapes on quotes (THIS IS A BUG)
     - See https://stackoverflow.com/a/20106050 for What should be done
     - http://alter.org.ua/docs/win/args/
@@ -54,6 +48,8 @@ PEDoll will keep its "Indev" state until all entries in this part are finished.
 - Make EvalEngine a actual script engine? (for custom functions, predefined constants' dictionary, waitForClient()/waitForHook() with callbacks, etc)
     - Replace EvalEngine with [CS-Script](https://github.com/oleg-shilo/cs-script)
 
+- Make Monitor & libDoll support Windows XP?
+    - `inet_pton`, and?
 - Error reporting for `loaddll`? (will req. a design change)
 - Skip "after" phase if "before" phase is rejected?
 - Make "terminate" verdict result in a not modified execution breakpoint?
