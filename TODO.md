@@ -9,7 +9,17 @@ PEDoll will keep its "Indev" state until all entries in this part are finished.
 - [x] Clear input box after invoked `loaddll`
 - [x] Fix wrong register indexing at "after" phase
 - [x] Fix crash on `loaddll`
+- [ ] Fix client hang after a massive hook-dump-verdict action group
+- [ ] `PEDollController.BlobFormatters.FmtText`: Missing string `BlobFormatters.Text.DecodeError`
+    - Should just return the error string instead of throwing an error
+    - Will this error ever occur?
 - [ ] Make CmdEngine & GUI eval bar process escapes on quotes (THIS IS A BUG)
+    - See https://stackoverflow.com/a/20106050 for What should be done
+    - http://alter.org.ua/docs/win/args/
+    - https://docs.microsoft.com/zh-cn/windows/win32/api/shellapi/nf-shellapi-commandlinetoargvw
+    - My implementation will not conform to MS standard:
+        - Allow parens to group argument pieces ("123 {456 789}" => {"123", "{456 789}"}, instead of {"123", "{456", "789}"})
+        - ALL backslashes in strings are processed, not just `/[\\]*['"]/`s
 - [ ] Quotes cause `loaddll` fail
 - [ ] Fix first `break` not working on newly-launched Doll clients
 - [ ] FIXMEs in all the projects
@@ -54,4 +64,6 @@ PEDoll will keep its "Indev" state until all entries in this part are finished.
     - Original PeDoll supports like 5 or 6 methods
     - https://bbs.pediy.com/thread-251412.htm
     - WILL need a remake on anything about Puppet Protocol CMD_DOLL packet
+- Write support to hook context?
+    - Essentially made PEDoll a "debugger"
 
