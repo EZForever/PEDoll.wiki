@@ -7,17 +7,25 @@ Entries here are not ordered.
 PEDoll will keep its "Indev" state until all entries in this part are finished.
 
 - [x] Fix client hang after a massive hook-dump-verdict action group
-- [ ] Make CmdEngine & GUI eval bar process escapes on quotes (THIS IS A BUG)
-    - See https://stackoverflow.com/a/20106050 for What should be done
-    - http://alter.org.ua/docs/win/args/
-    - https://docs.microsoft.com/zh-cn/windows/win32/api/shellapi/nf-shellapi-commandlinetoargvw
-    - My implementation will not conform to MS standard:
-        - Allow parens to group argument pieces ("123 {456 789}" => {"123", "{456 789}"}, instead of {"123", "{456", "789}"})
-        - ALL backslashes in strings are processed, not just `/[\\]*['"]/`s
-- [ ] Quotes cause `loaddll` fail
+- [x] ~~Make CmdEngine & GUI eval bar process escapes on quotes~~
+- [x] Quotes cause `loaddll` fail
 - [ ] Fix first `break` not working on newly-launched Doll clients
-- [ ] FIXMEs in all the projects
+    - **REASON:** Windows 10 starts more than the main thread on starting a new process
+    - https://stackoverflow.com/a/34826385
+    - Get process EP with `GetModuleInformation(..., GetModuleHandle(NULL), ...)` and set a hook there?
 - [ ] Proper error handling packets for Monitor and (especially) libDoll
+- [ ] FIXMEs in all the projects
+    - On rewriting `PEDollController.Threads.EvalEngine.EvalString`:
+        - See https://stackoverflow.com/a/20106050 for What should be done
+        - http://alter.org.ua/docs/win/args/
+        - https://docs.microsoft.com/zh-cn/windows/win32/api/shellapi/nf-shellapi-commandlinetoargvw
+        - My implementation will not conform to MS standard:
+            - Allow parens to group argument pieces ("123 {456 789}" => {"123", "{456 789}"}, instead of {"123", "{456", "789}"})
+            - ALL backslashes in strings are processed, not just `/[\\]*['"]/`s
+            - `ToArgv()` splits strings while `RemoveQuotes()` process escape characters
+    - On eliminating `TerminateThread()`:
+        - Use async receive function (`select()` or sth)
+        - `SwitchToThread()` if no packet is received
 
 *These changes can be done a lot easier if we have an actual script engine - see "Under consideration" entries below*
 
@@ -37,7 +45,6 @@ PEDoll will keep its "Indev" state until all entries in this part are finished.
 
 ### Under consideration
 
-
 - Switch EvalEngine compiler from CSharpCodeProvider to JScriptCodeProvider or Roslyn?
     - Switch to JScript/Javascript also allows some sort of pre-compilcation - pass expr as argument and call eval() in script code instead of pasting expr into the source file
     - And simpler custom function: like a context dictionary but with type JScriptObject<String, Function> (Function returned by eval()ing the function)
@@ -48,14 +55,17 @@ PEDoll will keep its "Indev" state until all entries in this part are finished.
 - Make EvalEngine a actual script engine? (for custom functions, predefined constants' dictionary, waitForClient()/waitForHook() with callbacks, etc)
     - Replace EvalEngine with [CS-Script](https://github.com/oleg-shilo/cs-script)
 
+- A method for deserializing memory?
+    - Similar to `struct` module in Python, or `String.Format()` in reverse
 - Make Monitor & libDoll support Windows XP?
     - `inet_pton`, and?
 - Error reporting for `loaddll`? (will req. a design change)
 - Skip "after" phase if "before" phase is rejected?
 - Make "terminate" verdict result in a not modified execution breakpoint?
     - Is this even possible?
-- Save EFLAGS/RFLAGS along with GP registers?
-    - And FP/XMM registers?
+- Save EFLAGS/RFLAGS along with GP registers? (`pushfd/popfd`/`pushfq/popfq`)
+    - And FP/XMM registers? (`fxsave/fxrstor`)
+    - Or just freeze the thread entirely (`GetThreadContext()` contains all the things)
 - More ways to create a Doll client?
     - Original PeDoll supports like 5 or 6 methods
     - https://bbs.pediy.com/thread-251412.htm
