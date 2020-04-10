@@ -9,10 +9,12 @@ PEDoll will keep its "Indev" state until all entries in this part are finished.
 - [x] Fix client hang after a massive hook-dump-verdict action group
 - [x] ~~Make CmdEngine & GUI eval bar process escapes on quotes~~
 - [x] Quotes cause `loaddll` fail
-- [ ] Fix first `break` not working on newly-launched Doll clients
+- [x] Fix first `break` not working on newly-launched Doll clients
     - **REASON:** Windows 10 starts more than the main thread on starting a new process
     - https://stackoverflow.com/a/34826385
     - Get process EP with `GetModuleInformation(..., GetModuleHandle(NULL), ...)` and set a hook there?
+        - Consulting Detours' source code shows that `DetourCreateProcessWithDllEx()` will *erase* the original IAT until `DetourRestoreAfterWith()`, so there's no race condition with other `DllMain()`s
+    - https://threatvector.cylance.com/en_us/home/windows-10-parallel-loading-breakdown.html
 - [ ] Proper error handling packets for Monitor and (especially) libDoll
 - [ ] FIXMEs in all the projects
     - On rewriting `PEDollController.Threads.EvalEngine.EvalString`:
@@ -22,7 +24,6 @@ PEDoll will keep its "Indev" state until all entries in this part are finished.
         - My implementation will not conform to MS standard:
             - Allow parens to group argument pieces ("123 {456 789}" => {"123", "{456 789}"}, instead of {"123", "{456", "789}"})
             - ALL backslashes in strings are processed, not just `/[\\]*['"]/`s
-            - `ToArgv()` splits strings while `RemoveQuotes()` process escape characters
     - On eliminating `TerminateThread()`:
         - Use async receive function (`select()` or sth)
         - `SwitchToThread()` if no packet is received
@@ -55,6 +56,9 @@ PEDoll will keep its "Indev" state until all entries in this part are finished.
 - Make EvalEngine a actual script engine? (for custom functions, predefined constants' dictionary, waitForClient()/waitForHook() with callbacks, etc)
     - Replace EvalEngine with [CS-Script](https://github.com/oleg-shilo/cs-script)
 
+- 'end --persist' via `FreeLibraryAndExitThread()`?
+- A readonly value / command for module bases?
+    - `hook +0x1234 ...`?
 - A method for deserializing memory?
     - Similar to `struct` module in Python, or `String.Format()` in reverse
 - Make Monitor & libDoll support Windows XP?
@@ -63,7 +67,7 @@ PEDoll will keep its "Indev" state until all entries in this part are finished.
 - Skip "after" phase if "before" phase is rejected?
 - Make "terminate" verdict result in a not modified execution breakpoint?
     - Is this even possible?
-- Save EFLAGS/RFLAGS along with GP registers? (`pushfd/popfd`/`pushfq/popfq`)
+- ~~Save EFLAGS/RFLAGS along with GP registers? (`pushfd/popfd`/`pushfq/popfq`)~~
     - And FP/XMM registers? (`fxsave/fxrstor`)
     - Or just freeze the thread entirely (`GetThreadContext()` contains all the things)
 - More ways to create a Doll client?
@@ -72,4 +76,6 @@ PEDoll will keep its "Indev" state until all entries in this part are finished.
     - WILL need a remake on anything about Puppet Protocol CMD_DOLL packet
 - Write support to hook context?
     - Essentially made PEDoll a "debugger"
+- Conform to [MS' DLL Best Practices](https://docs.microsoft.com/en-us/windows/win32/dlls/dynamic-link-library-best-practices). Should we do that?
+    - Currently the only operation that is risky is `beginthread()` (according to https://stackoverflow.com/a/30325005)
 

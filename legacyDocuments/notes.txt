@@ -8,11 +8,13 @@ So my version of PEDoll will NOT focus on pretty-printing Windows APIs, but on b
 
 registers to preserve:
 	x86
-		pushad/popad
-		eax, ecx, edx, ebx, esp, ebp, esi, edi
+		pushfd/popfd
+		(pushad/popad) eax, ecx, edx, ebx, esp, ebp, esi, edi
 	x64
+		pushfq/popfq
 		rax, rcx, rdx, rbx, rbp, rsp, rdi, rsi, r8, r9
-	(?) FP registers (sub ebp, 16; movdqu xmmword ptr[ebp], xmm0)
+	(?) FP registers
+		st0 ~ st7 (should be empty according to calling convention)
 		xmm0, xmm1, xmm2, xmm3
 
 calling conventions:
@@ -22,8 +24,6 @@ calling conventions:
 	x64
 		msvc (rcx, rdx, r8, r9, stack)
 		gcc (rdi, rsi, rdx, rcx, r8, r9, stack)
-
-*IMPORTANT*: Also save/load EFLAGS|RFLAGS with (PUSHFD/POPFD)|(PUSHFQ|POPFQ)?
 
 ----------
 

@@ -39,7 +39,7 @@ From now on the Monitor is not necessary to keep running - it can be closed.
 
 Click `Doll`-`Hooks`-`Add...` and fill the `Install a new hook...` form as follows:
 
-![SimpleExample.InstallHookDlg.zh-CN.png](images/SimpleExample.InstallHookDlg.png)
+![SimpleExample.InstallHookDlg.png](images/SimpleExample.InstallHookDlg.png)
 
 **NOTE:** If you're running a 32-bit `cmd.exe`, you will also need to check the `Stack parameters` checkbox and change `Stack bytes:` from 0 to 40. See [FAQ][wiki/faq] for reason.
 
@@ -48,6 +48,8 @@ The strange string in `"Before" actions` textbox - `--echo="{wstr(arg(0))}" --ec
 Install the hook by clicking `OK`.
 
 ### 5. Enjoy!
+
+By now the console `cmd.exe` is running in should still be pitch-black with no text in it. That's because PEDoll automatically breaks its clients. Click `Invoke` in the `Suspend/resume execution` groupbox to resume execution.
 
 Try to run some external commands from the hooked `cmd.exe`, such like `cmd`, `more` or `help`. They will fail instantly with a desperate output from `cmd.exe` itself:
 

@@ -190,8 +190,7 @@ Breaks or continues the process's execution.
 break
 
 This command toggles the execution state between running and suspended.
-For a newly-created Doll process, the first attempt of breaking might have no
-effect on the process's execution.
+A new Doll client is always put suspended by libDoll.
 
 --------------------------------------------------------------------------------
 loaddll	- (D) Loads a module into the process's address space.
