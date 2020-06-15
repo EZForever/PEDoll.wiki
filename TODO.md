@@ -6,15 +6,10 @@ Entries here are not ordered.
 
 PEDoll will keep its "Indev" state until all entries in this part are finished.
 
-- [x] Fix client hang after a massive hook-dump-verdict action group
-- [x] ~~Make CmdEngine & GUI eval bar process escapes on quotes~~
-- [x] Quotes cause `loaddll` fail
-- [x] Fix first `break` not working on newly-launched Doll clients
-    - **REASON:** Windows 10 starts more than the main thread on starting a new process
-    - https://stackoverflow.com/a/34826385
-    - Get process EP with `GetModuleInformation(..., GetModuleHandle(NULL), ...)` and set a hook there?
-        - Consulting Detours' source code shows that `DetourCreateProcessWithDllEx()` will *erase* the original IAT until `DetourRestoreAfterWith()`, so there's no race condition with other `DllMain()`s
-    - https://threatvector.cylance.com/en_us/home/windows-10-parallel-loading-breakdown.html
+- [x] Install EP hook on the first TLS callback, if any
+    - TLS callbacks are run before the entry point
+    - Need to manually parse PE structure (?)
+        - https://docs.microsoft.com/en-us/windows/win32/debug/pe-format#the-tls-directory
 - [ ] Proper error handling packets for Monitor and (especially) libDoll
 - [ ] FIXMEs in all the projects
     - On rewriting `PEDollController.Threads.EvalEngine.EvalString`:
@@ -55,10 +50,12 @@ PEDoll will keep its "Indev" state until all entries in this part are finished.
 
 - Make EvalEngine a actual script engine? (for custom functions, predefined constants' dictionary, waitForClient()/waitForHook() with callbacks, etc)
     - Replace EvalEngine with [CS-Script](https://github.com/oleg-shilo/cs-script)
+        - https://www.nuget.org/packages/CS-Script.lib
 
+- A peacefl way to disconnect a client (`Puppet::PACKET_BYE`)?
 - 'end --persist' via `FreeLibraryAndExitThread()`?
 - A readonly value / command for module bases?
-    - `hook +0x1234 ...`?
+    - `hook +0x1234 ...`/`hook module+0x1234 ...`?
 - A method for deserializing memory?
     - Similar to `struct` module in Python, or `String.Format()` in reverse
 - Make Monitor & libDoll support Windows XP?
@@ -69,6 +66,8 @@ PEDoll will keep its "Indev" state until all entries in this part are finished.
     - Is this even possible?
 - ~~Save EFLAGS/RFLAGS along with GP registers? (`pushfd/popfd`/`pushfq/popfq`)~~
     - And FP/XMM registers? (`fxsave/fxrstor`)
+    - `setjmp()`'s `jmp_buf` is a good guide
+        - https://stackoverflow.com/a/1823938
     - Or just freeze the thread entirely (`GetThreadContext()` contains all the things)
 - More ways to create a Doll client?
     - Original PeDoll supports like 5 or 6 methods
