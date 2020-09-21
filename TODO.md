@@ -6,7 +6,9 @@ Entries here are not ordered.
 
 PEDoll will keep its "Indev" state until all entries in this part are finished.
 
-- [x] Install EP hook on the first TLS callback, if any
+- [ ] Wiki: Add description on "ALL APPLICATION PACKAGES" on the FAQ page
+    - https://behind.flatspot.pictures/hacking-windows-universal-apps-uwp/
+- [ ] Install EP hook on the first TLS callback, if any
     - TLS callbacks are run before the entry point
     - Need to manually parse PE structure (?)
         - https://docs.microsoft.com/en-us/windows/win32/debug/pe-format#the-tls-directory
@@ -56,7 +58,7 @@ PEDoll will keep its "Indev" state until all entries in this part are finished.
 - 'end --persist' via `FreeLibraryAndExitThread()`?
 - A readonly value / command for module bases?
     - `hook +0x1234 ...`/`hook module+0x1234 ...`?
-- A method for deserializing memory?
+- A method for unserializing memory?
     - Similar to `struct` module in Python, or `String.Format()` in reverse
 - Make Monitor & libDoll support Windows XP?
     - `inet_pton`, and?
@@ -75,6 +77,6 @@ PEDoll will keep its "Indev" state until all entries in this part are finished.
     - WILL need a remake on anything about Puppet Protocol CMD_DOLL packet
 - Write support to hook context?
     - Essentially made PEDoll a "debugger"
-- Conform to [MS' DLL Best Practices](https://docs.microsoft.com/en-us/windows/win32/dlls/dynamic-link-library-best-practices). Should we do that?
+- Should we conform to [MS' DLL Best Practices](https://docs.microsoft.com/en-us/windows/win32/dlls/dynamic-link-library-best-practices)?
     - Currently the only operation that is risky is `beginthread()` (according to https://stackoverflow.com/a/30325005)
 
